@@ -73,6 +73,23 @@ html,body{overflow-x:clip}
 @media (max-width:600px){.big{font-size:min(28vw,120px)}.tag{font-size:19px}.sticker{width:88px;height:88px;font-size:11px;right:-8px;top:-18px}.btns .btn{flex:1 1 100%;justify-content:center}.issue span:last-child{display:none}.c-b{margin-right:10px}}
 </style>
 <section class="view" id="v-home" data-view="home">
+<style>
+.cd{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap;border:3px solid var(--ink);background:var(--red);color:var(--paper);padding:16px 20px;margin:22px auto 0;box-shadow:6px 6px 0 var(--ink);text-decoration:none}
+.cd-t{font:400 clamp(26px,4vw,40px)/1 var(--display)}
+.cd-t small{display:block;font:700 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.cd-n{display:flex;gap:10px;margin-left:auto}
+.cd-n div{background:var(--paper);color:var(--ink);border:2px solid var(--ink);min-width:62px;padding:8px 6px;text-align:center;font:700 30px/1 var(--mono)}
+.cd-n span{display:block;font:700 10px/1 var(--mono);letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+@media (max-width:600px){.cd-n{margin-left:0;width:100%;justify-content:space-between}.cd-n div{flex:1;min-width:0;font-size:24px}}
+</style>
+<div class="wrap"><a class="cd" id="cd" href="#mirror" hidden><div class="cd-t">Mirror <span style="font-size:.6em">ft. Oscevae</span><small id="cd-sub">New single · Monday, Dec 14</small></div><div class="cd-n" id="cd-n"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hrs</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>sec</span></div></div></a></div>
+<script>
+(function(){var T=new Date(2026,11,14,0,0,0).getTime(),el=document.getElementById("cd");if(!el)return;el.hidden=false;
+function p(n){return String(n).padStart(2,"0")}
+function tick(){var d=T-Date.now();if(d<=0){document.getElementById("cd-n").style.display="none";document.getElementById("cd-sub").textContent="Out now · listen on the Mirror page";clearInterval(i);return}
+var s=Math.floor(d/1000);document.getElementById("cd-d").textContent=Math.floor(s/86400);document.getElementById("cd-h").textContent=p(Math.floor(s%86400/3600));document.getElementById("cd-m").textContent=p(Math.floor(s%3600/60));document.getElementById("cd-s").textContent=p(s%60)}
+var i=setInterval(tick,1000);tick()})();
+</script>
   <div class="hero wrap">
     <div class="issue label"><span>Vol. 1 · No. 1</span><span>The Fragments Issue</span><span>Seven songs inside</span></div>
     <div class="hero-grid">
@@ -461,7 +478,7 @@ const TRACKS=[
  {id:"pieces-of-you",n:1,title:"Pieces Of You",color:C.teal,img:"img/cover-pieces-of-you.jpg",status:"Out now",links:[["Spotify","https://open.spotify.com/album/3YS0KcMuv0cNwhlWX2vfBM"]],
   intro:"The classic story of receiving too little from someone and wanting so much more.",
   story:["<em>Pieces Of You</em> sits inside the feeling of getting only scraps of someone's attention. It hurts enough that, whether he wants to or not, the artist starts looking for a reason, any motive, for the other person to just walk away.","The trouble is that loving them is far more addictive than letting go. So he stays, holding on to the pieces."]},
- {id:"mirror",n:2,title:"Mirror",feat:"Oscevae",qa:[5,7],color:C.red,status:"Coming soon",links:[],
+ {id:"mirror",n:2,title:"Mirror",feat:"Oscevae",qa:[5,7],color:C.red,status:"Out Monday, Dec 14",links:[],
   intro:"About the internal struggle of not being enough, and what that costs you.",
   story:["<em>Mirror</em> is the moment of realizing you've fallen behind because you never tried to improve, and that it has cost you your relationships. What's left is a fight against yourself, for yourself.","The chorus says it: “you can wait, if you want it.” It isn't arrogance. It's self-assurance, the quiet confidence that you will definitely bounce back."]},
  {id:"passenger",n:3,title:"Passenger",color:C.mustard,status:"Coming soon",links:[],
