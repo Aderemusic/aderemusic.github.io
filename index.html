@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADERE</title>
+<meta name="claude:search" content="Official website for ADERE, an independent alternative pop artist, styled like a 1960s–70s music magazine with cream paper, halftone dots, bold retro type and colorful record-sleeve artwork. Visitors browse the Fragments EP discography, open a feature page for each song, read editorial stories, and find credits, a biography and a press kit. Also known as an artist site, music portfolio, EPK or band website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Vintage music magazine: cream paper, one-world palette, masthead + spreads routed by #hash */
+:root{--paper:#f3e6cc;--paper2:#ead6b0;--ink:#3a2418;--red:#b5322a;--mustard:#d9a326;--orange:#cf5f24;--teal:#4f9a94;--pink:#e9a9a0;--accent:var(--red);
+--display:"Shrikhand","Cooper Black",Georgia,serif;--serif:"Fraunces",Georgia,"Times New Roman",serif;--mono:"Courier Prime","Courier New",monospace;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--serif);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .09 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.02}p{margin:0 0 1em}a{color:inherit}img,svg{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+[id]{scroll-margin-top:110px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.label{font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sample{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 8px;border-radius:3px;transform:rotate(-1.5deg)}
+.view{display:none}.view.on{display:block;animation:in .45s ease}@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:3px double var(--ink);position:sticky;top:0;z-index:20;background:var(--paper)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{font:400 34px/1 var(--display);color:var(--red);text-decoration:none;letter-spacing:.02em;text-shadow:3px 3px 0 var(--mustard)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:9px 12px;border:2px solid transparent;border-radius:999px}
+.nav a:hover{border-color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.strip{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.strip span{display:inline-block;padding:7px 0;font:700 12px/1 var(--mono);letter-spacing:.2em;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="ADERE home">Adere</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#music">Music</a><a href="#stories">Stories</a><a href="#credits">Credits</a><a href="#about">About</a><a href="#press">Press</a>
+    </nav>
+  </div>
+  <div class="strip" aria-hidden="true"><span>★ FRAGMENTS EP · SEVEN SONGS ★ PIECES OF YOU · MIRROR · PASSENGER · SAVIOUR · APHRODITE · DOORS · LIGHTHOUSE ★ FRAGMENTS COVER BY ADERE · DOORS COVER BY VALERIA GONZALEZ ★ ALTERNATIVE POP FROM PANAMÁ ★ FRAGMENTS EP · SEVEN SONGS ★ PIECES OF YOU · MIRROR · PASSENGER · SAVIOUR · APHRODITE · DOORS · LIGHTHOUSE ★ FRAGMENTS COVER BY ADERE · DOORS COVER BY VALERIA GONZALEZ ★ ALTERNATIVE POP FROM PANAMÁ ★&nbsp;</span></div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<style>
+.hero{padding:clamp(28px,5vw,60px) 0 40px;position:relative}
+.issue{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:22px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
+.big{font:400 clamp(86px,17vw,220px)/.82 var(--display);color:var(--red);letter-spacing:-.01em;position:relative}
+.big span{display:inline-block}.big span:nth-child(odd){transform:rotate(-4deg) translateY(4px)}.big span:nth-child(even){transform:rotate(3deg);color:var(--orange)}
+.big::after{content:"Adere";position:absolute;left:6px;top:6px;color:transparent;-webkit-text-stroke:2px var(--ink);z-index:-1;letter-spacing:inherit}
+.tag{font:italic 400 clamp(20px,2.4vw,28px)/1.3 var(--serif);max-width:28ch;margin-top:22px}
+.hero-cover{position:relative}
+.hero-cover .sleeve{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);background:var(--paper2)}
+.sticker{position:absolute;width:112px;height:112px;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-items:center;text-align:center;font:700 13px/1.15 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);transform:rotate(-14deg);right:-16px;top:-22px;z-index:2}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn.fill{background:var(--red);color:var(--paper)}
+.btn.soon{opacity:.55;box-shadow:none;cursor:default}
+.dots{background-image:radial-gradient(var(--ink) 1.3px,transparent 1.5px);background-size:9px 9px;opacity:.18;position:absolute;inset:auto 0 -10px auto;width:40%;height:180px;pointer-events:none;z-index:-1}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-cover{max-width:420px}}
+</style>
+<section class="view" id="v-home" data-view="home">
+  <div class="hero wrap">
+    <div class="issue label"><span>Vol. 1 · No. 1</span><span>The Fragments Issue</span><span>Seven songs inside</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="big" aria-label="ADERE"><span>A</span><span>d</span><span>e</span><span>r</span><span>e</span></h1>
+        <p class="tag">Fragments is what remains of a person caught between two eras: a breakup, a new love that fell apart, and the search to become someone better.</p>
+        <div class="btns">
+          <a class="btn fill" href="#fragments">Read the Fragments feature</a>
+          <a class="btn" href="https://open.spotify.com/artist/6IB1GSueFYDJfp5AFVIHvF">ADERE on Spotify ↗</a>
+          <a class="btn" href="#earlier">Earlier releases</a>
+        </div>
+      </div>
+      <div class="hero-cover">
+        <div class="sticker">Latest<br>release<br>★ EP ★</div>
+        <a href="#the-cover" class="sleeve" style="display:block"><img src="img/fragments-cover.jpg" alt="Fragments EP cover: a doorway onto a starfield, framed in orange and magenta light against a pale sky" width="1000" height="1000"></a>
+      </div>
+    </div>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<style>
+.spread{padding:34px 0 60px;border-top:3px double var(--ink)}
+.spread-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{border:2px solid var(--ink);background:var(--paper);padding:20px;position:relative}
+.card h3{font:900 clamp(24px,2.6vw,34px)/1.05 var(--serif);margin:8px 0 10px}
+.card.red{background:var(--red);color:var(--paper)}.card.teal{background:var(--teal);color:var(--paper)}.card.mus{background:var(--mustard)}
+.photo{aspect-ratio:4/5;border:2px solid var(--ink);display:grid;place-items:end start;padding:12px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--orange),var(--mustard) 55%,var(--pink))}
+.photo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(58,36,24,.55) 1.4px,transparent 1.6px);background-size:7px 7px;mix-blend-mode:multiply}
+.photo .label{position:relative;background:var(--paper);padding:6px 8px}
+.quote{font:italic 700 clamp(26px,3vw,40px)/1.15 var(--serif)}
+.c-a{grid-column:span 5}.c-b{grid-column:span 3}.c-c{grid-column:span 4}.c-d{grid-column:span 7}.c-e{grid-column:span 5}
+@media (max-width:820px){.c-a,.c-b,.c-c,.c-d,.c-e{grid-column:1/-1}}
+</style>
+<section class="view" id="v-home2" data-view="home">
+  <div class="spread wrap">
+    <div class="issue label"><span>In this issue</span><span>p. 2–3</span></div>
+    <div class="spread-grid">
+      <a class="card red c-a" href="#the-cover" style="text-decoration:none">
+        <span class="label">Cover story</span>
+        <h3>Why is there a portal in the middle of nowhere?</h3>
+        <p>The story behind the Fragments cover, made by ADERE himself, and the concept drafts that came before it.</p>
+      </a>
+      <a class="c-b" href="#the-cover" style="display:block;border:2px solid var(--ink);background:var(--paper2);transform:rotate(2deg)"><img src="img/concept-marble-blue.jpg" alt="Early Fragments concept mockup on blue marble vinyl" width="1000" height="677" style="height:100%;object-fit:cover"></a>
+      <a class="card teal c-c" href="#lighthouse" style="text-decoration:none">
+        <span class="label">Track 07 · Coming soon</span>
+        <h3>Lighthouse: loving someone enough to let them go after their dreams</h3>
+        <p>The closer, and the one that shows a different side.</p>
+      </a>
+      <a class="card mus c-d" href="#mirror" style="text-decoration:none">
+        <span class="label">From the chorus of Mirror</span>
+        <p class="quote" style="margin-top:10px">“You can wait, if you want it.”</p>
+        <p>Not arrogance. A promise to himself that he'll bounce back.</p>
+      </a>
+      <a class="card c-e" href="#stories" style="text-decoration:none">
+        <span class="label">The Stories</span>
+        <h3>Recording diaries, influences and the meaning behind the lyrics</h3>
+        <p>Turn to the magazine section →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUSIC ================= -->
+<style>
+.page-head{padding:44px 0 24px;border-bottom:3px double var(--ink);margin-bottom:30px}
+.page-head h1{font:400 clamp(56px,10vw,120px)/.9 var(--display);color:var(--accent)}
+.page-head p{max-width:60ch;margin-top:14px;font-size:20px}
+.search{display:flex;gap:10px;align-items:center;margin:0 0 26px;flex-wrap:wrap}
+.search input{font:400 18px var(--serif);padding:12px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);min-width:min(100%,340px)}
+.release{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(20px,4vw,48px);align-items:start;padding-bottom:40px}
+.release .sleeve{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.release h2{font:900 clamp(38px,5vw,64px)/1 var(--serif)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 18px}
+.tracks{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.tracks li a{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--ink);text-decoration:none;transition:background .15s}
+.tracks li a:hover{background:var(--paper2)}
+.tracks .n{font:400 26px/1 var(--display);color:var(--tc)}
+.tracks .t{font:600 22px/1.2 var(--serif)}
+.pill{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+.pill.out{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.records{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:26px;margin-top:20px}
+.rec{text-decoration:none;display:block}.rec .disc{position:relative}
+.rec .disc::after{content:"";position:absolute;top:5%;bottom:5%;right:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 3%,var(--tc,#3a2418) 3.5% 30%,#2a1a12 31% 33%,transparent 33.5%),repeating-radial-gradient(circle,#2a1a12 0 2px,#3a2418 2px 4px);z-index:-1;transition:transform .35s}
+.rec:hover .disc::after{transform:translateX(8%) rotate(40deg)}
+.rec .sleeve{border:2px solid var(--ink);margin-right:22%}
+.rec b{display:block;font:600 19px/1.2 var(--serif);margin-top:10px}
+@media (max-width:760px){.release{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-music" data-view="music">
+  <div class="page-head">
+    <span class="label">Discography archive</span>
+    <h1>Music</h1>
+    <p>Every release, filed like a record crate. Open any song for its full feature: story, lyrics, credits and production notes.</p>
+  </div>
+  <div class="search">
+    <label class="label" for="musicSearch">Search songs</label>
+    <input id="musicSearch" type="search" placeholder="Try “mirror” or “out now”">
+  </div>
+  <article class="release" id="fragments">
+    <a class="sleeve" href="#the-cover" style="display:block"><img src="img/fragments-cover.jpg" alt="Fragments EP cover" width="1000" height="1000"></a>
+    <div>
+      <span class="label">EP · 7 tracks</span>
+      <h2>Fragments</h2>
+      <div class="meta label"><span>ADERE</span><span>Release: rolling singles</span><span>Alternative pop / soft rock</span><span>Cover art: ADERE</span></div>
+      <p>Fragments is about the pieces that remain of a person. After a hard breakup and the collapse of a new, meaningful relationship, this is what's left of ADERE: protecting someone, meeting someone new, receiving too little and still not letting go. Running through all of it is the search to notice your own flaws and become a better person. Fragments of one specific era of his life.</p>
+      <ul class="tracks" id="trackList"></ul>
+    </div>
+  </article>
+  <h2 class="label" style="margin-top:20px">Singles shelf</h2>
+  <div class="records" id="records"></div>
+  <p id="noResults" class="label" hidden style="margin-top:20px">No songs match that search.</p>
+  <style>
+  .earlier{margin-top:56px;border-top:3px double var(--ink);padding-top:26px}
+  .earlier h2.sh{font:400 clamp(34px,5vw,54px)/1 var(--display);color:var(--teal)}
+  .albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:22px}
+  .album{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;border:2px solid var(--ink);padding:16px;background:var(--paper)}
+  .acover{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .tsleeve{aspect-ratio:1;border:2px solid var(--ink);display:grid;place-items:center;text-align:center;padding:10px;position:relative;overflow:hidden}
+  .tsleeve::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(58,36,24,.35) 1.2px,transparent 1.4px);background-size:7px 7px}
+  .tsleeve b{position:relative;font:400 24px/1 var(--display);color:var(--paper);text-shadow:2px 2px 0 var(--ink)}
+  .album h3{font:900 30px/1 var(--serif)}
+  .album ol{margin:10px 0 12px;padding-left:22px;font-size:16px;columns:2;column-gap:18px}
+  .album li{break-inside:avoid}
+  @media (max-width:520px){.album{grid-template-columns:1fr}.acover{max-width:220px}}
+  </style>
+  <div class="earlier" id="earlier">
+    <span class="label">Before Fragments · two sides of one story</span>
+    <h2 class="sh">Earlier releases</h2>
+    <div class="albums" id="albums"></div>
+  </div>
+  <style>
+  .vault{margin:56px 0 60px;padding:28px;border:2px dashed var(--ink);background:var(--paper2);position:relative}
+  .vault h2{font:400 clamp(34px,5vw,54px)/1 var(--display);color:var(--brown,#7a4a2e)}
+  .vault-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+  .demo{background:var(--paper);border:2px solid var(--ink);padding:16px;position:relative}
+  .demo h3{font:900 24px/1.1 var(--serif);margin:8px 0}
+  .demo p{font-size:16px;margin:0}
+  .stamp{position:absolute;top:10px;right:10px;font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--red);border:2px solid var(--red);padding:4px 6px;transform:rotate(6deg);text-transform:uppercase}
+  </style>
+  <div class="vault" id="vault">
+    <span class="label">From the notebook</span>
+    <h2>The vault</h2>
+    <p style="max-width:60ch;margin-top:10px">Concepts written during the Fragments era that were never released. Ideas only, kept here as part of the story.</p>
+    <div class="vault-grid" id="vaultGrid"></div>
+  </div>
+</section>
+
+<!-- ================= COVER STORY ================= -->
+<style>
+.cs-hero{display:grid;grid-template-columns:minmax(260px,480px) 1fr;gap:clamp(24px,5vw,60px);align-items:center;padding:44px 0 36px;border-bottom:3px double var(--ink)}
+.cs-hero img{border:3px solid var(--ink);box-shadow:12px 12px 0 var(--red);transform:rotate(-1.5deg)}
+.cs-hero h1{font:900 clamp(40px,6vw,76px)/1 var(--serif)}
+.cs-hero h1 em{font-family:var(--display);font-style:normal;color:var(--red)}
+.drafts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.drafts figure{margin:0;border:2px solid var(--ink);background:#fafafa;padding:10px}
+.drafts figcaption{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+@media (max-width:820px){.cs-hero{grid-template-columns:1fr}.drafts{grid-template-columns:1fr}}
+</style>
+<section class="view wrap song" id="v-cover" data-view="cover" style="--tc:var(--red)">
+  <div class="cs-hero">
+    <img src="img/fragments-cover.jpg" alt="The official Fragments cover" width="1000" height="1000">
+    <div>
+      <span class="label">Cover story · The Stories</span>
+      <h1>Why is there a <em>portal</em> in the middle of nowhere?</h1>
+      <p class="tag">The official Fragments cover was designed entirely by ADERE.</p>
+    </div>
+  </div>
+  <div class="sec"><div><span class="num">01</span><h2>The door</h2></div><div class="body">
+    <p class="dropcap">On the cover, a doorway stands alone in a pale, washed-out landscape. Inside it there's nothing but night sky and stars, wrapped in a burn of orange and magenta light.</p>
+    <p>That doorway is ADERE himself. He's moving through every thought between two eras, stuck in transition at this point in his life. He knows there is an exit, though, and a new beginning on the other side.</p>
+  </div></div>
+  <div class="sec"><div><span class="num">02</span><h2>First drafts</h2></div><div class="body" style="max-width:none">
+    <p style="max-width:65ch">Before the final artwork, Fragments went through a first round of concepts: a clear glass portal standing in red desert dunes under a blue sky, with the phases of the moon above it, mocked up on three vinyl variants. The idea of a portal in the middle of nowhere survived. Everything else was replaced by a cover ADERE made himself.</p>
+    <div class="drafts">
+      <figure><img src="img/concept-splatter.jpg" alt="Concept draft: desert portal cover with red splatter vinyl" width="1000" height="677"><figcaption>Draft · red splatter</figcaption></figure>
+      <figure><img src="img/concept-marble-blue.jpg" alt="Concept draft: desert portal cover with blue marble vinyl" width="1000" height="677"><figcaption>Draft · blue marble</figcaption></figure>
+      <figure><img src="img/concept-marble-grey.jpg" alt="Concept draft: desert portal cover with grey marble vinyl" width="1000" height="677"><figcaption>Draft · grey marble</figcaption></figure>
+    </div>
+  </div></div>
+  <div class="next"><a class="btn" href="#stories">← All stories</a><a class="btn fill" href="#music">Hear Fragments</a></div>
+</section>
+
+<!-- ================= SONG PAGE ================= -->
+<style>
+.song{--tc:var(--red)}
+.song-hero{display:grid;grid-template-columns:1fr minmax(240px,420px);gap:clamp(24px,5vw,60px);align-items:center;padding:44px 0 36px;border-bottom:3px double var(--ink)}
+.song-hero h1{font:400 clamp(64px,11vw,140px)/.88 var(--display);color:var(--tc)}
+.song-hero .sleeve{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--tc);transform:rotate(-2deg)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.toc a{font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none}
+.toc a:hover{background:var(--tc);color:var(--paper);border-color:var(--tc)}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:34px 0;border-bottom:1px solid var(--ink)}
+.sec h2{font:400 30px/1 var(--display);color:var(--tc)}
+.sec .num{font:700 12px var(--mono);letter-spacing:.15em;display:block;margin-bottom:8px}
+.sec .body{max-width:65ch}
+.cols{columns:2 280px;column-gap:34px}
+.dropcap::first-letter{float:left;font:400 72px/.8 var(--display);color:var(--tc);padding:6px 10px 0 0}
+.qa dt{font:900 20px/1.3 var(--serif);margin-top:16px}.qa dt::before{content:"Q. ";color:var(--tc)}
+.qa dd{margin:6px 0 0}.qa dd::before{content:"A. ";font-weight:700}
+.lyrics{font:italic 400 21px/1.7 var(--serif);border-left:6px solid var(--tc);padding:6px 0 6px 22px;background:linear-gradient(90deg,var(--paper2),transparent)}
+.credit-table{width:100%;border-collapse:collapse}
+.credit-table td{padding:10px 0;border-bottom:1px dashed var(--ink);vertical-align:top}
+.credit-table td:first-child{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;width:44%}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery .photo{flex:0 0 min(70%,240px);scroll-snap-align:start;background:linear-gradient(160deg,var(--tc),var(--mustard) 60%,var(--paper2))}
+.gal-ctrl{display:flex;gap:8px;margin-top:10px}
+.backlink{display:inline-block;margin-top:26px}
+.next{display:flex;justify-content:space-between;gap:12px;padding:30px 0 60px;flex-wrap:wrap}
+@media (max-width:760px){.song-hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="view wrap song" id="v-song" data-view="song" aria-live="polite"></section>
+
+<!-- ================= STORIES ================= -->
+<style>
+.mag{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.story{border-top:4px solid var(--ink);padding-top:14px;text-decoration:none;display:block}
+.story h3{font:900 clamp(22px,2.4vw,32px)/1.08 var(--serif);margin:8px 0}
+.story p{font-size:17px}
+.story.lead{grid-column:span 4;border-top-color:var(--red)}.story.lead h3{font-size:clamp(34px,4.4vw,58px)}
+.story.side{grid-column:span 2}.story.third{grid-column:span 2}
+.kind{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:var(--mustard)}
+.kind.self{background:var(--teal);color:var(--paper)}
+.pull{grid-column:1/-1;font:italic 700 clamp(28px,4vw,48px)/1.15 var(--serif);text-align:center;padding:30px 0;border-block:3px double var(--ink);color:var(--orange)}
+@media (max-width:820px){.story.lead,.story.side,.story.third{grid-column:1/-1}}
+</style>
+<section class="view wrap" id="v-stories" data-view="stories" style="--accent:var(--orange)">
+  <div class="page-head">
+    <span class="label">An independent magazine about one artist</span>
+    <h1>The Stories</h1>
+    <p>Interviews, behind-the-song features, recording diaries and the influences that shaped Fragments. <span class="sample">Headlines and summaries are drafts</span></p>
+  </div>
+  <div class="search">
+    <label class="label" for="storySearch">Search stories</label>
+    <input id="storySearch" type="search" placeholder="Try “diary” or “influences”">
+  </div>
+  <div class="mag" id="mag"></div>
+  <p id="noStories" class="label" hidden style="margin-top:20px">No stories match that search.</p>
+  <div style="height:60px"></div>
+</section>
+
+<!-- ================= CREDITS ================= -->
+<style>
+.credits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;padding-bottom:60px}
+.role{border:2px solid var(--ink);padding:18px;background:var(--paper)}
+.role:nth-child(3n+1){box-shadow:6px 6px 0 var(--mustard)}.role:nth-child(3n+2){box-shadow:6px 6px 0 var(--teal)}.role:nth-child(3n){box-shadow:6px 6px 0 var(--orange)}
+.role h3{font:400 24px/1 var(--display);color:var(--red);margin-bottom:10px}
+.role ul{margin:0;padding:0;list-style:none}.role li{padding:6px 0;border-bottom:1px dashed var(--ink)}
+.role small{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+</style>
+<section class="view wrap" id="v-credits" data-view="credits" style="--accent:var(--teal)">
+  <div class="page-head">
+    <span class="label">The people behind the sound</span>
+    <h1>Credits</h1>
+    <p>Everyone who worked on the music. Roles marked “to confirm” are waiting for names.</p>
+  </div>
+  <div class="credits-grid" id="creditsGrid"></div>
+</section>
+
+<!-- ================= INTERVIEW ================= -->
+<style>
+.iv-hero{padding:44px 0 30px;border-bottom:3px double var(--ink);display:grid;grid-template-columns:1fr minmax(220px,340px);gap:40px;align-items:end}
+.iv-hero h1{font:900 clamp(44px,7vw,92px)/.95 var(--serif)}
+.iv-hero h1 em{font-family:var(--display);font-style:normal;color:var(--teal)}
+.iv-body{columns:2 340px;column-gap:44px;padding:34px 0 20px}
+.iv-q{break-inside:avoid;margin:0 0 22px}
+.iv-q h3{font:900 21px/1.3 var(--serif);margin-bottom:6px}
+.iv-q h3 span{font:400 22px/1 var(--display);color:var(--teal);margin-right:8px}
+.iv-q p{margin:0}
+.iv-pull{column-span:all;font:italic 700 clamp(26px,3.6vw,44px)/1.15 var(--serif);color:var(--orange);text-align:center;padding:26px 0;margin:10px 0 30px;border-block:3px double var(--ink)}
+.hidden-msg{letter-spacing:.01em}
+@media (max-width:760px){.iv-hero{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-interview" data-view="interview">
+  <div class="iv-hero">
+    <div>
+      <span class="label">ADERE in his own words · self-interview</span>
+      <h1>Notes from the <em>doorway</em></h1>
+      <p class="tag">On the name, the lockdown MIDI controller, Oscevae, and the song he poured his soul into.</p>
+    </div>
+    <div class="sleeve" style="border:3px solid var(--ink);box-shadow:8px 8px 0 var(--teal);transform:rotate(2deg)"><img src="img/fragments-cover.jpg" alt="Fragments EP cover" width="1000" height="1000" loading="lazy"></div>
+  </div>
+  <div class="iv-body" id="ivBody"></div>
+  <div class="next"><a class="btn" href="#stories">← All stories</a><a class="btn fill" href="#aphrodite">Start with Aphrodite</a></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<style>
+.about{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(24px,5vw,60px);padding-bottom:60px}
+.about .photo{aspect-ratio:3/4;transform:rotate(-2deg);box-shadow:8px 8px 0 var(--ink);background:linear-gradient(170deg,var(--teal),var(--mustard) 70%,var(--orange))}
+.about h2{font:900 clamp(30px,3.6vw,46px)/1.05 var(--serif);margin-bottom:16px}
+.infl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.infl span{font:600 16px var(--serif);padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper2)}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-about" data-view="about" style="--accent:var(--mustard)">
+  <div class="page-head">
+    <span class="label">Biography</span>
+    <h1 style="-webkit-text-stroke:2px var(--ink)">About</h1>
+  </div>
+  <div class="about">
+    <div class="photo"><span class="label">Photo slot · portrait</span></div>
+    <div>
+      <h2>Soft rock with a pop heart, written from the middle of a transition.</h2>
+      <div class="dropcap" style="--tc:var(--red)">
+        <p>ADERE is the alternative pop project of Julio Segura, a songwriter from Panamá who writes and sings his own songs and designs his own artwork. His music is about relationships, support and accepting change: protecting someone, losing someone, and trying to become a better person through all of it.</p>
+        <p>The name came in 2022, from playing around with his second name, Andre. The music started earlier: in 2020, during lockdown, with a MIDI controller from his dad and an instrumental project called Ink in Fire. In 2024 he made himself start singing.</p>
+        <p>The Fragments EP is ADERE's first full body of work: seven songs released one at a time, from <em>Pieces Of You</em> to <em>Lighthouse</em>. Before it came two albums, <em>Warmth</em> and <em>Afterglow</em>. Between releases, his covers of Twenty One Pilots songs have found their own small audience online.</p>
+      </div>
+      <span class="label">Influences</span>
+      <div class="infl"><span>Twenty One Pilots</span><span>Sports</span><span>The Strokes</span><span>Nothing But Thieves</span><span>Balu Brigada</span><span>Joji</span></div>
+      <span class="label">Creative philosophy</span>
+      <p style="margin-top:8px">Keep moving forward, even without knowing exactly where to. Write the song you needed to hear.</p>
+      <span class="sample">Draft bio · edit freely</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESS ================= -->
+<style>
+.press{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:60px}
+.press .card h3{font:400 26px/1 var(--display);color:var(--red)}
+.press textarea{width:100%;min-height:140px;font:400 16px/1.5 var(--serif);border:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:12px;resize:vertical}
+.press-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.press-photos .photo{aspect-ratio:1}
+.copied{font:700 12px var(--mono);margin-left:10px}
+@media (max-width:760px){.press{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-press" data-view="press" style="--accent:var(--red)">
+  <div class="page-head">
+    <span class="label">Electronic press kit</span>
+    <h1>Press</h1>
+    <p>Everything a writer, curator or playlist editor needs. Copy a bio with one click.</p>
+  </div>
+  <div class="press">
+    <div class="card">
+      <h3>Short bio</h3>
+      <textarea id="bioShort" readonly>ADERE is the alternative pop project of Panamanian songwriter Julio Segura: soft rock with a pop heart, about relationships, support and becoming a better person. Debut EP: Fragments.</textarea>
+      <div class="btns"><button class="btn" data-copy="bioShort" type="button">Copy short bio</button><span class="copied" id="c-bioShort" role="status"></span></div>
+    </div>
+    <div class="card">
+      <h3>Extended bio</h3>
+      <textarea id="bioLong" readonly>ADERE is the alternative pop project of Julio Segura, a songwriter from Panamá who also designs his own artwork. His debut EP, Fragments, is about what remains of a person after a hard breakup and the collapse of a new relationship, and about the search to become someone better. Influenced by Twenty One Pilots, The Strokes, Nothing But Thieves, Balu Brigada and Joji, ADERE released the albums Warmth and Afterglow before starting the seven-song Fragments EP, released one single at a time, starting with "Pieces Of You".</textarea>
+      <div class="btns"><button class="btn" data-copy="bioLong" type="button">Copy extended bio</button><span class="copied" id="c-bioLong" role="status"></span></div>
+    </div>
+    <div class="card">
+      <h3>Press photos</h3>
+      <div class="press-photos"><div class="photo"><span class="label">01</span></div><div class="photo"><span class="label">02</span></div><div class="photo"><span class="label">03</span></div></div>
+      <p style="margin-top:12px"><span class="sample">Add your photos here</span></p>
+    </div>
+    <div class="card">
+      <h3>Selected releases</h3>
+      <ul class="tracks" id="pressList"></ul>
+    </div>
+    <div class="card mus">
+      <h3 style="color:var(--ink)">Contact</h3>
+      <p>Bookings, interviews and press requests:</p>
+      <p class="label">press@adere.music <span class="sample">placeholder</span></p>
+      <p>Spotify: <a href="https://open.spotify.com/artist/6IB1GSueFYDJfp5AFVIHvF">ADERE on Spotify</a><br>Instagram · TikTok: <strong>@adere</strong> <span class="sample">confirm handles</span></p>
+    </div>
+    <div class="card">
+      <h3>Interviews &amp; articles</h3>
+      <p>Coverage will be collected here. Until then, read the features in <a href="#stories">The Stories</a>.</p>
+      <p class="label">Downloadable press kit: coming soon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--paper);padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+footer .logo{color:var(--mustard);text-shadow:3px 3px 0 var(--red);font-size:56px}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home">Adere</a>
+    <p class="label" style="margin:0">Fragments EP · out now, one song at a time<br>© 2026 ADERE</p>
+  </div>
+</footer>
+
+<script>
+const C={paper:"#f3e6cc",ink:"#3a2418",red:"#b5322a",mustard:"#d9a326",orange:"#cf5f24",teal:"#4f9a94",pink:"#e9a9a0",brown:"#7a4a2e"};
+const SP="https://open.spotify.com/search/ADERE%20";
+const TRACKS=[
+ {id:"pieces-of-you",n:1,title:"Pieces Of You",color:C.teal,img:"img/cover-pieces-of-you.jpg",status:"Out now",links:[["Spotify","https://open.spotify.com/album/3YS0KcMuv0cNwhlWX2vfBM"]],
+  intro:"The classic story of receiving too little from someone and wanting so much more.",
+  story:["<em>Pieces Of You</em> sits inside the feeling of getting only scraps of someone's attention. It hurts enough that, whether he wants to or not, the artist starts looking for a reason, any motive, for the other person to just walk away.","The trouble is that loving them is far more addictive than letting go. So he stays, holding on to the pieces."]},
+ {id:"mirror",n:2,title:"Mirror",feat:"Oscevae",qa:[5,7],color:C.red,status:"Coming soon",links:[],
+  intro:"About the internal struggle of not being enough, and what that costs you.",
+  story:["<em>Mirror</em> is the moment of realizing you've fallen behind because you never tried to improve, and that it has cost you your relationships. What's left is a fight against yourself, for yourself.","The chorus says it: “you can wait, if you want it.” It isn't arrogance. It's self-assurance, the quiet confidence that you will definitely bounce back."]},
+ {id:"passenger",n:3,title:"Passenger",color:C.mustard,status:"Coming soon",links:[],
+  intro:"Passenger love: riding along in a relationship you already know is ending.",
+  story:["The artist knows exactly where this is going and refuses to let it go anyway. He can't stop seeing the ending coming, and he knows he might be nothing more than a small stain in the other person's life.","But once again, the addiction to the feeling wins, and it won't let him let go."]},
+ {id:"saviour",n:4,title:"Saviour",color:C.orange,status:"Coming soon",links:[],
+  intro:"About important people leaving so often that your mind and body learn to defend themselves.",
+  story:["<em>Saviour</em> describes a complete emotional meltdown, the product of abandonment and the defenses you build against its aftermath.","But all of that belongs to the past. When you look up, you're not alone anymore. You've found your person: the one who stays by your side when everything is tough and will never run away from you. Your final line of defense. Your saviour."]},
+ {id:"aphrodite",n:5,qa:[9],title:"Aphrodite",color:"#c2577a",status:"Coming soon",links:[],
+  intro:"That moment when every thought of someone just leaves you saying: wow.",
+  story:["<em>Aphrodite</em> is the song for the moment someone takes over every thought you have, and all you can say is: wow.","It started in the notebook under a different name, <em>Spinnin’</em>, before it became the track it is on Fragments."]},
+ {id:"doors",n:6,title:"Doors",color:"#7a4a2e",img:"img/cover-doors.jpg",artBy:["Valeria Gonzalez","valesoapy"],status:"Coming soon",links:[],
+  intro:"The most out-of-pocket song on the EP.",
+  story:["<em>Doors</em> tells the story of an emotionally exhausted, distant couple. The artist tries everything in his power to make things right. The problem is that the other person isn't emotionally present anymore.","Toward the end of the song, doubt creeps in: is this person truly the one? And some kind of realization kicks in."]},
+ {id:"lighthouse",n:7,qa:[4],title:"Lighthouse",color:"#3d7ea6",status:"Coming soon",links:[],
+  intro:"A story of support, and of not holding the people you love back.",
+  story:["<em>Lighthouse</em> is about learning to let go and trust the other person, and accepting that even far apart, wherever you are, you'll always have their support.","It's a song about personal growth: not holding your partner back from their goals and dreams just because you want the comfort of the relationship to stay the same."]}
+];
+const IV=[
+ ["Where does the name ADERE come from?","I don't really recall. I'm pretty sure it happened back in '22, just playing around with my second name, Andre. That and a bit of dyslexia was enough to come up with Adere. The only downside is that the first thing that probably comes to mind for new people is Adele."],
+ ["How did you start making music?","I started making music in 2020. My dad bought me a MIDI controller, and I had plenty of time to learn from it (lockdown). That's when I started my first project, Ink in Fire, though I only released instrumentals on Instagram, nowhere else. With time I got better, and in 2024 I decided to take it to the next level and made myself sing, even when I wasn't confident about it. Now I'm more eager than ever to keep improving and making more music. Who knows, maybe I'll sign with a label in the future and take it more seriously."],
+ ["What does a songwriting session look like for you?","I always come up with the melody first, then either start flowing with the beat and come up with something on the spot (I rarely write things down in the moment). Unless I've had an idea and a feeling for quite some time: then the lyrics are really specific and well thought out."],
+ ["Fragments is about one specific era of your life. How do you feel about it now?","I still feel like I'm there, to be honest. Holding on emotionally to what has happened this year, but slowly accepting to let it all go."],
+ ["Which song was the hardest to write?","Lighthouse, because emotionally it was a lot, and with time it became heavier and even more personal. It eventually became a message to myself, and it really works as a conclusion to this era, an acceptance. It was the rawest in terms of production. The feeling in that song is the purest of any song I've made. I poured my soul into that song."],
+ ["PULL","“I poured my soul into that song.”"],
+ ["How did the collaboration with Oscevae on Mirror happen?","It started from an accident. We didn't know each other; she started following me on TikTok, and me her. One day she randomly shared something, said sorry and moved on. That was funny. I checked out her music and heard potential in her voice, so one day I just said: wanna collab? She said absolutely. So we began Mirror. She recorded her lines and I did the rest."],
+ ["How is Fragments different from Warmth and Afterglow?","Fragments is much, much better produced. The first two were more like a test flight for me, a first for everything. Fragments is much more experimental: trying out new things and seeing what fits me best in vocals and production. It's the next step in finding my identity as an artist."],
+ ["Which artists shaped the sound of this EP?","It probably doesn't make sense, but Twenty One Pilots. I listened to a lot of Vessel while making Fragments, and I loved how noticeable the synths were on that album, so I wanted to try it myself. The rapping, the screams, the synths: all inspired by TØP, though Fragments is more pop oriented. Mirror has the influence of the band Sports too."],
+ ["You made the Fragments cover yourself. What does the visual side mean to you?","Like I've said before, it's a path. A road that is there for you, ready to take, that can only be shaped by you."],
+ ["If someone hears only one ADERE song, which should it be?","I'd go for Aphrodite. I want to give a good impression, lol."],
+ ["What comes after Fragments?","<span class=\"hidden-msg\">There is somethinG coming pRobably next yEar, not so sure about that. I want to keep improving and give a more finished and polished product if I get the chance. But something is surelY coming.</span>"]
+];
+document.getElementById("ivBody").innerHTML=IV.map((x,i)=>x[0]==="PULL"?`<p class="iv-pull">${x[1]}</p>`:`<div class="iv-q"><h3><span>Q.</span>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+const IVfor=n=>IV.filter(x=>x[0]!=="PULL")[n];
+const VAULT=[
+ ["Forever","New person, new feelings. You start comparing one relationship to another and think: this is what real love feels like. You've decided who you want beside you for the rest of your life, in good times and bad."],
+ ["Velvet Dreams","The search to break bad habits and become a better version of yourself. It compares two kinds of people: the one who puts in the effort, and the one who complains about everything and does nothing about it. Ambition does nothing if you don't put in the work."],
+ ["Cycles","Tired of failing. You know you can be better, you try to be better, and you keep failing. So the song turns to you, the listener, to keep going and beat your obstacles before they catch up to you."],
+ ["Become","The fear of becoming nothing but wasted potential, and of thinking you were never enough. Then encouragement comes from above: God knows your purpose and gives you exactly what you need to fulfill it."]
+];
+document.getElementById("vaultGrid").innerHTML=VAULT.map(v=>`<div class="demo"><span class="stamp">Unreleased</span><span class="label">Concept</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join("");
+const sleeve=(t,cls="")=>`<div class="sleeve ${cls}"><img src="${t.img||"img/fragments-cover.jpg"}" alt="${t.title} cover art" width="1000" height="1000" loading="lazy"></div>`;
+const trackRow=t=>`<li data-q="${(t.title+" "+(t.feat||"")+" "+t.status+" "+t.intro).toLowerCase()}"><a href="#${t.id}" style="--tc:${t.color}"><span class="n">${String(t.n).padStart(2,"0")}</span><span class="t">${t.title}${t.feat?` <small class="label">feat. ${t.feat}</small>`:""}</span><span class="pill ${t.status!=="Coming soon"?"out":""}">${t.status}</span></a></li>`;
+document.getElementById("trackList").innerHTML=TRACKS.map(trackRow).join("");
+document.getElementById("pressList").innerHTML=TRACKS.map(trackRow).join("");
+document.getElementById("records").innerHTML=TRACKS.map(t=>`<a class="rec" href="#${t.id}" style="--tc:${t.color}" data-q="${(t.title+" "+t.status+" "+t.intro).toLowerCase()}"><div class="disc">${sleeve(t)}</div><b>${String(t.n).padStart(2,"0")} · ${t.title}${t.feat?" (feat. "+t.feat+")":""}</b><span class="label">${t.status}</span></a>`).join("");
+
+const ALBUMS=[
+ {title:"Warmth",type:"Album",year:2026,url:"https://open.spotify.com/album/2UlCXAvU983ntveTJTsmCC",img:"img/cover-warmth.jpg",side:"Side A",bg:"linear-gradient(160deg,#e9a9a0,#b5322a 70%)",tracks:["PINK LEMONADE","Spaceboy","Maple","Next Time","Television","Apollo","Hell in Heaven"]},
+ {title:"Afterglow",type:"Album",year:2026,url:"https://open.spotify.com/album/1SYGjDXi9Yx4DVKjMVNNb9",img:"img/cover-afterglow.jpg",side:"Side B",bg:"linear-gradient(160deg,#cf5f24,#d9a326 60%,#e9a9a0)",tracks:["Seventeen","Water","Oxygen","Truth Or Dare","SUNQUAKE","Shooting Stars","Odyssey"]}
+];
+document.getElementById("albums").innerHTML=ALBUMS.map(a=>`<article class="album" data-q="${(a.title+" "+a.tracks.join(" ")+" out now").toLowerCase()}"><img class="acover" src="${a.img}" alt="${a.title} album cover" width="800" loading="lazy"><div><span class="label">${a.type} · ${a.year} · ${a.tracks.length} songs · ${a.side}</span><h3>${a.title}</h3><ol>${a.tracks.map(t=>`<li>${t}</li>`).join("")}</ol><a class="btn fill" href="${a.url}">Listen on Spotify ↗</a></div></article>`).join("");
+document.getElementById("musicSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("#trackList li,#records .rec,#albums .album").forEach(el=>{const m=!q||el.dataset.q.includes(q);el.hidden=!m;if(m)any=true});
+  document.getElementById("noResults").hidden=any;
+});
+
+const STORIES=[
+ {k:"Cover story",title:"Why is there a portal in the middle of nowhere?",sum:"The official Fragments cover, made by ADERE himself, and the concept drafts that came before it.",to:"the-cover",cls:"lead"},
+ {k:"Self-interview",self:1,title:"Notes from the doorway: ADERE in his own words",sum:"The name, the lockdown MIDI controller, meeting Oscevae by accident, and the song he poured his soul into.",to:"interview",cls:"side"},
+ {k:"Lyrics & meaning",title:"Mirror and the fight against yourself, for yourself",sum:"What “you can wait, if you want it” really means.",to:"mirror",cls:"third"},
+ {k:"Lyrics & meaning",title:"What Pieces Of You is really about",sum:"Receiving too little, and why loving is more addictive than leaving.",to:"pieces-of-you",cls:"third"},
+ {k:"Behind the song",title:"Saviour: your final line of defense",sum:"From abandonment to finding the person who stays.",to:"saviour",cls:"third"},
+ {k:"From the notebook",title:"The vault: four songs that never left the notebook",sum:"Forever, Velvet Dreams, Cycles and Become.",to:"vault",cls:"side"},
+ {k:"Covers",title:"Why Twenty One Pilots covers keep coming back",sum:"On the covers that found ADERE's first listeners.",to:"about",cls:"side",draft:1},
+ {k:"Behind the song",title:"Passenger and Doors: holding on when it's already over",sum:"Two songs about seeing the end coming and staying anyway.",to:"doors",cls:"side"}
+];
+document.getElementById("mag").innerHTML=STORIES.map((s,i)=>(i===3?`<p class="pull">“Write the song you needed to hear.”</p>`:"")+`<a class="story ${s.cls}" href="#${s.to}" data-q="${(s.k+" "+s.title+" "+s.sum).toLowerCase()}"><span class="kind ${s.self?"self":""}">${s.k}${s.self?" · written by the artist":""}</span>${s.draft?' <span class="sample">Coming soon</span>':""}<h3>${s.title}</h3><p>${s.sum}</p><span class="label">Read →</span></a>`).join("");
+document.getElementById("storySearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("#mag .story").forEach(el=>{const m=!q||el.dataset.q.includes(q);el.hidden=!m;if(m)any=true});
+  document.querySelector("#mag .pull").hidden=!!q;document.getElementById("noStories").hidden=any;
+});
+
+const ROLES=[["Songwriting","ADERE (Julio Segura)","All Fragments tracks"],["Composition","ADERE (Julio Segura)","Music and arrangements"],["Vocals","ADERE","Lead and backing"],["Production","To confirm",""],["Musicians","To confirm","Guitar, bass, drums, keys"],["Recording engineer","To confirm",""],["Mixing engineer","To confirm",""],["Mastering engineer","To confirm",""],["Featured artists","Oscevae","Mirror"],["Artwork","ADERE · Fragments cover<br>Valeria Gonzalez (<a href=\"https://instagram.com/valesoapy\">@valesoapy</a>) · Doors cover",""],["Photography","To confirm",""]];
+document.getElementById("creditsGrid").innerHTML=ROLES.map(r=>`<div class="role"><h3>${r[0]}</h3><ul><li>${r[1]}${r[2]?`<br><small>${r[2]}</small>`:""}</li></ul><small>Fragments EP</small></div>`).join("");
+
+function songPage(t){
+  const i=TRACKS.indexOf(t),prev=TRACKS[(i+TRACKS.length-1)%TRACKS.length],next=TRACKS[(i+1)%TRACKS.length];
+  const links=t.links.length?t.links.map(l=>`<a class="btn fill" style="background:${t.color}" href="${l[1]}">${l[0]} ↗</a>`).join(""):`<span class="btn soon">Streaming soon</span>`;
+  const S=(n,id,h,b)=>`<div class="sec" id="${t.id}-${id}"><div><span class="num">${String(n).padStart(2,"0")}</span><h2>${h}</h2></div><div class="body">${b}</div></div>`;
+  return `<div class="song-hero"><div><span class="label">Fragments EP · Track ${String(t.n).padStart(2,"0")} · ${t.status}</span><h1>${t.title}</h1>${t.feat?`<p class="label" style="font-size:16px;margin-top:10px">feat. ${t.feat}</p>`:""}<p class="tag">${t.intro}</p><div class="btns">${links}</div>${t.artBy?`<p class="label" style="margin-top:14px">Cover art by ${t.artBy[0]} · <a href="https://instagram.com/${t.artBy[1]}">@${t.artBy[1]}</a></p>`:""}
+  <nav class="toc" aria-label="On this page">${["Intro","Story","Interview","Lyrics","Production","Credits","Photos"].map(x=>`<a href="#${t.id}" data-jump="${t.id}-${x.toLowerCase()}">${x}</a>`).join("")}</nav></div>
+  ${sleeve(t)}</div>
+  ${S(1,"intro","Intro",`<p class="dropcap">${t.intro}</p><p>Track ${t.n} of ${TRACKS.length} on Fragments, the EP about what remains of ADERE between two eras.</p>`)}
+  ${S(2,"story","The story",`${t.story.map(x=>`<p>${x}</p>`).join("")}`)}
+  ${S(3,"interview","Interview",t.qa?`<p class="label" style="margin-bottom:6px">From the self-interview · written by the artist</p><dl class="qa">${t.qa.map(n=>`<dt>${IVfor(n)[0]}</dt><dd>${IVfor(n)[1]}</dd>`).join("")}</dl><p style="margin-top:14px"><a href="#interview">Read the full self-interview →</a></p>`:`<p>Read ADERE's full self-interview for the story behind Fragments.</p><a class="btn" href="#interview">Read the interview</a>`)}
+  ${S(4,"lyrics","Lyrics",`<div class="lyrics"><p>Lyrics for ${t.title} go here, verse by verse.</p></div><p style="margin-top:16px"><strong>Interpretation.</strong> A short note on what the key lines mean to you.</p><span class="sample">Paste your lyrics</span>`)}
+  ${S(5,"production","Production notes",`<table class="credit-table"><tr><td>Recorded</td><td>Location and dates to add</td></tr><tr><td>Instruments</td><td>To add</td></tr><tr><td>Key / tempo</td><td>To add</td></tr><tr><td>Notes</td><td>Gear, plugins, happy accidents</td></tr></table>`)}
+  ${S(6,"credits","Credits",`<table class="credit-table"><tr><td>Written by</td><td>ADERE (Julio Segura)</td></tr><tr><td>Performed by</td><td>ADERE${t.feat?" feat. "+t.feat:""}</td></tr><tr><td>Produced by</td><td>To confirm</td></tr><tr><td>Cover art</td><td>${t.artBy?`${t.artBy[0]} (<a href="https://instagram.com/${t.artBy[1]}">@${t.artBy[1]}</a>)`:t.img?"To confirm":"ADERE (Fragments cover)"}</td></tr><tr><td>Mixed / mastered by</td><td>To confirm</td></tr></table>`)}
+  ${S(7,"photos","Behind the scenes",`<div class="gallery" id="gal" tabindex="0" aria-label="Behind-the-scenes photos">${[1,2,3,4,5].map(n=>`<div class="photo"><span class="label">Photo slot ${n}</span></div>`).join("")}</div><div class="gal-ctrl"><button class="btn" type="button" data-gal="-1">← Previous</button><button class="btn" type="button" data-gal="1">Next →</button></div>`)}
+  <div class="next"><a class="btn" href="#${prev.id}">← ${prev.title}</a><a class="btn" href="#music">All music</a><a class="btn" href="#${next.id}">${next.title} →</a></div>`;
+}
+
+const VIEWS=["home","music","stories","credits","about","press","interview"];
+function route(){
+  let h=(location.hash||"#home").slice(1);
+  const t=TRACKS.find(x=>x.id===h);
+  let v=t?"song":VIEWS.includes(h)?h:h==="the-cover"?"cover":["fragments","vault","earlier"].includes(h)?"music":"home";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.dataset.view===v));
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+(t?"music":(v==="cover"||v==="interview")?"stories":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(t){const s=document.getElementById("v-song");s.style.setProperty("--tc",t.color);s.innerHTML=songPage(t);document.title=t.title+" · ADERE"}else document.title="ADERE";
+  if(["fragments","vault","earlier"].includes(h))setTimeout(()=>document.getElementById(h).scrollIntoView(),0);else window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const g=e.target.closest("[data-gal]");if(g){const el=document.getElementById("gal");el.scrollBy({left:g.dataset.gal*el.clientWidth*.7,behavior:"smooth"});return}
+  const c=e.target.closest("[data-copy]");if(c){const id=c.dataset.copy,s=document.getElementById("c-"+id);
+    navigator.clipboard.writeText(document.getElementById(id).value).then(()=>s.textContent="Copied").catch(()=>{document.getElementById(id).select();s.textContent="Press Ctrl+C to copy"})}
+});
+document.addEventListener("keydown",e=>{const el=document.getElementById("gal");if(el&&document.activeElement===el&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();el.scrollBy({left:(e.key==="ArrowRight"?1:-1)*el.clientWidth*.7,behavior:"smooth"})}});
+
+</script>
+</body>
+</html>
